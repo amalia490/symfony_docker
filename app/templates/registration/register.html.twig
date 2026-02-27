@@ -3,17 +3,124 @@
 {% block title %}Register{% endblock %}
 
 {% block body %}
-    <h1>Register</h1>
+    <div class="hold-transition register-page custom-bg-green" style="min-height: 500px;">
+        <div class="register-box">
+            <div class="register-logo">
+                <a href="#" class="custom-text-purple"><b>Famous</b>Quotes</a>
+            </div>
 
-    {{ form_errors(registrationForm) }}
 
-    {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.email) }}
-        {{ form_row(registrationForm.plainPassword, {
-            label: 'Password'
-        }) }}
-        {{ form_row(registrationForm.agreeTerms) }}
+            <div class="card card-outline card-purple-pastel shadow-sm">
+                <div class="card-body register-card-body">
+                    <p class="login-box-msg text-dark">Register a new membership</p>
 
-        <button type="submit" class="btn">Register</button>
-    {{ form_end(registrationForm) }}
+                    {{ form_start(registrationForm) }}
+
+
+                    <div class="input-group mb-3">
+                        {{ form_widget(registrationForm.email, {
+                            'attr': {'class': 'form-control custom-input', 'placeholder': 'Email'}
+                        }) }}
+                        <div class="input-group-append">
+                            <div class="input-group-text custom-addon">
+                                <span class="fas fa-envelope text-dark"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-danger small mb-2">{{ form_errors(registrationForm.email) }}</div>
+
+
+                    <div class="input-group mb-3">
+                        {{ form_widget(registrationForm.plainPassword, {
+                            'attr': {'class': 'form-control custom-input', 'placeholder': 'Password'}
+                        }) }}
+                        <div class="input-group-append">
+                            <div class="input-group-text custom-addon">
+                                <span class="fas fa-lock text-dark"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-danger small mb-2">{{ form_errors(registrationForm.plainPassword) }}</div>
+
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <div class="icheck-pastel-green d-flex align-items-center">
+                                {{ form_widget(registrationForm.agreeTerms) }}
+                                <label for="{{ registrationForm.agreeTerms.vars.id }}" class="ml-2 text-dark font-weight-normal">
+                                    I agree to the <a href="#" class="custom-text-purple">terms</a>
+                                </label>
+                            </div>
+                            <div class="text-danger small">{{ form_errors(registrationForm.agreeTerms) }}</div>
+                        </div>
+                        <div class="col-4">
+
+                            <button type="submit" class="btn btn-pastel-yellow btn-block text-dark font-weight-bold">Register</button>
+                        </div>
+                    </div>
+                    {{ form_end(registrationForm) }}
+
+                    <div class="mt-3 text-center">
+                        <a href="{{ path('app_login') }}" class="custom-text-purple font-weight-bold">I already have a membership</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+
+        .custom-bg-green {
+            background-color: #e2f0d9 !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        .card-purple-pastel {
+            border-top: 4px solid #b39ddb !important;
+            border-radius: 12px;
+        }
+
+        .register-card-body {
+            border-radius: 12px;
+            background-color: #ffffff;
+        }
+
+        .custom-text-purple {
+            color: #6a4c93 !important;
+        }
+
+        .custom-input:focus {
+            border-color: #b39ddb !important;
+            box-shadow: 0 0 5px rgba(179, 157, 219, 0.4) !important;
+        }
+
+        .custom-addon {
+            background-color: #f3e5f5 !important;
+            border-left: none;
+        }
+
+        .btn-pastel-yellow {
+            background-color: #fff9c4 !important;
+            border: 1px solid #f0e68c !important;
+            color: #000 !important;
+            transition: all 0.3s ease;
+        }
+
+        .btn-pastel-yellow:hover {
+            background-color: #dcdcdc !important;
+            border-color: #bbb;
+        }
+
+
+        .main-sidebar, .main-header, .main-footer { display: none !important; }
+        .content-wrapper { margin-left: 0 !important; background: transparent !important; }
+
+
+        *:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+    </style>
 {% endblock %}

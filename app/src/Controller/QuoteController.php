@@ -16,4 +16,5 @@ class QuoteController extends AbstractController
             'quotes' => $quoteRepository->findAll(),
         ]);
     }
+
 }
