@@ -1,33 +1,143 @@
 {% extends 'base.html.twig' %}
-{% block title %}Famous Quotes{% endblock %}
+
+{% block title %}Famous Quotes Dashboard{% endblock %}
+
 {% block body %}
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+
+                    <h1 class="m-0 font-weight-bold" style="color: #000 !important;">Welcome, {{ app.user ? app.user.userIdentifier : 'Guest' }}!</h1>
+                    <p style="color: #444 !important;">„Words have the power to change the world.”</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="container-fluid">
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <div class="card card-outline card-custom-purple">
+                        <div class="card-body p-0">
+                            <img src="{{ asset('img/books.jpg') }}" class="card-img-top custom-img" alt="Books" style="height: 350px; object-fit: cover;">
+                        </div>
+                        <div class="card-body bg-white">
+                            <h5 class="font-weight-bold" style="color: #000;">Inspirația Zilei</h5>
+                            <p class="card-text italic" style="color: #000;">Descoperă gândurile care au modelat istoria.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-8">
+
+                    <div class="card card-custom-purple shadow-sm">
+                        <div class="card-header custom-header-mov">
+                            <h3 class="card-title font-weight-bold" style="color: #000;">
+                                <i class="fas fa-quote-left mr-2"></i> List of Great Quotes
+                            </h3>
+                            <div class="card-tools">
+
+                                <span class="badge badge-pastel-yellow">{{ quotes|length }} Quotes Total</span>
+                            </div>
+                        </div>
+                        <div class="card-body table-responsive p-0 bg-white">
+                            <table class="table table-hover text-nowrap">
+                                <thead style="background-color: #f3f9f1;">
+                                <tr>
+                                    <th style="color: #000;">#</th>
+                                    <th style="color: #000;"><i class="fas fa-comment-dots mr-1"></i> Quote</th>
+                                    <th style="color: #000;"><i class="fas fa-user-edit mr-1"></i> Writer</th>
+                                    <th style="color: #000;"><i class="fas fa-calendar-alt mr-1"></i> Year</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for quote in quotes %}
+                                    <tr>
+                                        <td><span class="badge badge-mov-light">{{ loop.index }}</span></td>
+                                        <td style="white-space: normal; color: #000;"><strong>"{{ quote.quote }}"</strong></td>
+                                        {# Am scos text-primary (care era albastru) #}
+                                        <td style="color: #6a4c93; font-weight: bold;">{{ quote.writer }}</td>
+                                        <td><span class="badge badge-green-pastel">{{ quote.year }}</span></td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% if app.user %}
+                            <div class="card-footer bg-white border-top-0">
+
+                                <button class="btn btn-sm btn-pastel-yellow float-right font-weight-bold">
+                                    <i class="fas fa-plus mr-1"></i> Add New Quote
+                                </button>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <style>
-        .wrapper {
-            margin: 1em auto;
-            width: 95%;
+
+        .card-custom-purple {
+            border-top: 4px solid #b39ddb !important;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #fff;
+        }
+        .custom-header-mov {
+            background-color: #d1c4e9 !important;
+            border-bottom: 1px solid #b39ddb;
+        }
+
+
+        .custom-img {
+            border: none !important;
+            outline: none !important;
+        }
+
+
+        .btn-pastel-yellow {
+            background-color: #fff9c4 !important;
+            border: 1px solid #f0e68c !important;
+            color: #000 !important;
+            transition: 0.3s;
+        }
+        .btn-pastel-yellow:hover {
+            background-color: #dcdcdc !important;
+            border-color: #bbb;
+        }
+
+
+        .badge-pastel-yellow {
+            background-color: #fff9c4;
+            color: #000;
+            border: 1px solid #f0e68c;
+        }
+        .badge-mov-light {
+            background-color: #e1bee7;
+            color: #000;
+        }
+        .badge-green-pastel {
+            background-color: #c8e6c9;
+            color: #000;
+        }
+
+
+        .table td, .table th {
+            color: #000 !important;
+            vertical-align: middle;
+        }
+
+
+        *:focus {
+            outline: none !important;
+            box-shadow: none !important;
         }
     </style>
-    <div class="wrapper">
-        <h1>Great Quotes</h1>
-        <table class="table table-striped table-hover table-bordered">
-            <thead>
-            <tr>
-                <th scope="col">#</th>
-                <th scope="col">Quote</th>
-                <th scope="col">Writer</th>
-                <th scope="col">Year</th>
-            </tr>
-            </thead>
-            <tbody>
-            {% for quote in quotes %}
-                <tr>
-                    <td>{{ loop.index }}</td>
-                    <td>{{ quote.quote }}</td>
-                    <td>{{ quote.writer }}</td>
-                    <td>{{ quote.year }}</td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
-    </div>
 {% endblock %}
