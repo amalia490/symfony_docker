@@ -1,0 +1,146 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User Management{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.7/css/dataTables.dataTables.min.css">
+
+    <style>
+        .card-custom-purple {
+            border-top: 4px solid #b39ddb !important;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #fff;
+        }
+        .custom-header-mov {
+            background-color: #d1c4e9 !important;
+            border-bottom: 1px solid #b39ddb;
+        }
+
+        .btn-pastel-yellow {
+            background-color: #fff9c4 !important;
+            border: 1px solid #f0e68c !important;
+            color: #000 !important;
+            transition: 0.3s;
+        }
+        .btn-pastel-yellow:hover {
+            background-color: #e6dfa8 !important;
+            border-color: #bbb;
+        }
+
+        .badge-pastel-yellow {
+            background-color: #fff9c4;
+            color: #000;
+            border: 1px solid #f0e68c;
+        }
+        .badge-mov-light {
+            background-color: #e1bee7;
+            color: #000;
+        }
+
+        .table td, .table th {
+            color: #000 !important;
+            vertical-align: middle;
+            border-top: 1px solid #eee;
+        }
+
+        *:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn-outline-secondary {
+            border-color: #d1c4e9;
+            color: #6a4c93;
+        }
+        .btn-outline-secondary:hover {
+            background-color: #f3f0f9;
+            color: #512da8;
+            border-color: #b39ddb;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0 font-weight-bold" style="color: #000 !important;">User Management</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-custom-purple shadow-sm">
+                        <div class="card-header custom-header-mov">
+                            <h3 class="card-title font-weight-bold" style="color: #000;">
+                                <i class="fas fa-users mr-2"></i> Registered Users
+                            </h3>
+                            <div class="card-tools">
+                                <span class="badge badge-pastel-yellow">{{ users|length }} Users Total</span>
+                            </div>
+                        </div>
+
+                        <div class="card-body table-responsive p-4 bg-white">
+                            <table class="table table-hover text-nowrap" id="myTable">
+                                <thead style="background-color: #f3f9f1;">
+                                <tr>
+                                    <th style="color: #000; width: 80px;"># ID</th>
+                                    <th style="color: #000;"><i class="fas fa-envelope mr-1"></i> Email / Identifier</th>
+                                    <th style="color: #000; text-align: right;"><i class="fas fa-cogs mr-1"></i> Actions</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for user in users %}
+                                    <tr>
+                                        <td><span class="badge badge-mov-light">{{ user.id }}</span></td>
+                                        <td style="color: #000; font-weight: 500;">{{ user.email }}</td>
+                                        <td style="text-align: right;">
+                                            <a href="{{ path('app_user_show', {'id': user.id}) }}" class="btn btn-sm btn-outline-secondary mr-1">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-sm btn-pastel-yellow">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="3" class="text-center py-4">No users found.</td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="card-footer bg-white border-top-0">
+                            <a href="{{ path('app_user_new') }}" class="btn btn-sm btn-pastel-yellow float-right font-weight-bold">
+                                <i class="fas fa-user-plus mr-1"></i> Create New User
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://cdn.datatables.net/2.3.7/js/dataTables.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('#myTable').DataTable({
+                pageLength: 3,
+                order: []
+            });
+        });
+    </script>
+{% endblock %}
