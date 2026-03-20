@@ -136,6 +136,7 @@
         </ul>
 
         <ul class="navbar-nav ml-auto">
+
             {% if app.user %}
                 <li class="nav-item d-flex align-items-center">
                     <span class="mr-3 font-weight-bold">
@@ -155,6 +156,7 @@
                     </a>
                 </li>
             {% endif %}
+
         </ul>
     </nav>
 
@@ -166,17 +168,11 @@
         <div class="sidebar">
             <nav class="mt-2">
                 <ul class="nav nav-pills nav-sidebar flex-column" role="menu">
-                    <li class="nav-item">
-                        <a href="/" class="nav-link">
-                            <i class="nav-icon fas fa-th text-dark"></i>
-                            <p>Dashboard</p>
-                        </a>
-                    </li>
 
                     {% if is_granted('ROLE_ADMIN') %}
                         <li class="nav-header">ADMIN AREA</li>
                         <li class="nav-item">
-                            <a href="{{ path('admin_img') }}" class="nav-link">
+                            <a href="{{ path('app_user_index') }}" class="nav-link">
                                 <i class="nav-icon fas fa-lock text-dark"></i>
                                 <p>Admin Panel</p>
                             </a>
@@ -201,5 +197,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+
+{% block javascripts %}{% endblock %}
 </body>
 </html>

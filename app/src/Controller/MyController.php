@@ -14,7 +14,7 @@ class MyController extends AbstractController
     public function adminImg(): BinaryFileResponse
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN', null, 'Unable to access this page!');
-        // Această variantă funcționează oriunde (Docker sau local)
+
         $caleImagine = $this->getParameter('kernel.project_dir') . '/public/img/admin_img.jpg';
 
         return $this->file($caleImagine, null, ResponseHeaderBag::DISPOSITION_INLINE);
